@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
+import "easymde/dist/easymde.min.css";
+import React from "react";
 
 const workSans = localFont({
   src: [
@@ -64,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark:bg-gray-900 bg-gray-50">
+    <html lang="en" className="scroll-smooth bg-white">
       <body className={workSans.variable}>{children}</body>
     </html>
   );

@@ -1,5 +1,5 @@
 import React from "react";
-import NavBar from "@/app/components/NavBar";
+import NavBar from "@/components/NavBar";
 
 export default function Layout({
   children,
