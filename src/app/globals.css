@@ -4,7 +4,6 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --radius:0.625rem;
 
 }
 
@@ -67,7 +66,7 @@
 }
 
 .tag {
-    @apply bg-secondary px-6 py-3 font-work-sans font-bold rounded-sm uppercase relative ;
+    @apply bg-secondary px-6 py-3 font-work-sans font-bold rounded-lg uppercase relative ;
 }
 
 .heading {
@@ -202,7 +201,7 @@
 
 /* view */
 .view-container {
-    @apply flex justify-end items-center mt-5 fixed bottom-3 right-3;
+    @apply flex justify-end items-center mt-5 fixed bottom-3 right-3 rounded-md;
 }
 
 .view-text {

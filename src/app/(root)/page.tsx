@@ -1,7 +1,7 @@
 import SearchForm from "@/components/SearchForm";
 import StartupCard from "@/components/StartupCard";
 import { STARTUPS_QUERY } from "@/sanity/lib/queries";
-import { client } from "@/sanity/lib/client";
+import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 
 export default async function Home({
   searchParams,
@@ -9,9 +9,9 @@ export default async function Home({
   searchParams: Promise<{ query?: string }>;
 }) {
   const query = (await searchParams).query;
+  const params = { search: query || null };
 
-  const posts = await client.fetch(STARTUPS_QUERY);
-  console.log(JSON.stringify(posts, null, 2));
+  const { data: posts } = await sanityFetch({ query: STARTUPS_QUERY, params });
 
   return (
     <>
@@ -21,7 +21,7 @@ export default async function Home({
           Pitch your startup, <br /> Connect with entrepreneurs
         </h1>
 
-        <p className="sub-heading !max-w-3xl">
+        <p className="mt-5 sub-heading !max-w-3xl">
           Submit Ideas, Vote on pitches, and Get Noticed in Virtual Competitions
         </p>
         <SearchForm query={query} />
@@ -34,7 +34,7 @@ export default async function Home({
 
         <ul className="card_grid mt-7">
           {posts?.length > 0 ? (
-            posts.map((post: StartupCardType) => (
+            posts.map((post: any) => (
               <StartupCard key={post?._id} post={post} />
             ))
           ) : (
@@ -42,6 +42,7 @@ export default async function Home({
           )}
         </ul>
       </section>
+      <SanityLive />
     </>
   );
 }
